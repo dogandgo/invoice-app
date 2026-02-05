@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import InvoiceForm, { initialFormData } from './components/InvoiceForm';
-import InvoicePreview from './components/InvoicePreview';
+import InvoiceForm, { initialFormData } from './components/InvoiceForm.jsx';
+import InvoicePreview from './components/InvoicePreview.jsx';
 import './App.css';
 
 function App() {
