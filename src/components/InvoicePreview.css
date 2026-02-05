@@ -1,0 +1,306 @@
+/* ========================================
+   Invoice Preview Styles
+   ======================================== */
+
+.invoice-preview-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal);
+    padding: var(--space-4);
+    animation: fadeIn 0.3s ease;
+}
+
+.invoice-preview {
+    position: relative;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--color-bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-xl);
+}
+
+.close-btn {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xl);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    z-index: 10;
+}
+
+.close-btn:hover {
+    background: var(--color-error);
+    border-color: var(--color-error);
+    color: white;
+}
+
+/* Invoice Paper */
+.invoice-paper {
+    background: #ffffff;
+    color: #1a1a2e;
+    padding: var(--space-10);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-6);
+    box-shadow: var(--shadow-md);
+}
+
+/* Header */
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.invoice-brand h1 {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: #6366f1;
+    letter-spacing: 2px;
+    margin-bottom: var(--space-2);
+}
+
+.invoice-id {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+    color: #64748b;
+    background: #f1f5f9;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+}
+
+.invoice-dates {
+    text-align: right;
+}
+
+.invoice-dates p {
+    font-size: var(--font-size-sm);
+    color: #475569;
+    margin-bottom: var(--space-1);
+}
+
+.invoice-dates strong {
+    color: #1e293b;
+}
+
+/* Parties */
+.invoice-parties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+}
+
+.party h4 {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-2);
+}
+
+.party-name {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: #1e293b;
+    margin-bottom: var(--space-1);
+}
+
+.party p {
+    font-size: var(--font-size-sm);
+    color: #64748b;
+    margin-bottom: var(--space-1);
+}
+
+.party-address {
+    white-space: pre-line;
+}
+
+/* Items Table */
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--space-6);
+    table-layout: fixed;
+}
+
+.invoice-table th:first-child {
+    width: 50%;
+}
+
+.invoice-table th:nth-child(2),
+.invoice-table th:nth-child(3),
+.invoice-table th:nth-child(4) {
+    width: 16.66%;
+}
+
+.invoice-table th {
+    text-align: left;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: var(--space-3) var(--space-4);
+    background: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.invoice-table th:nth-child(2),
+.invoice-table th:nth-child(3),
+.invoice-table th:nth-child(4) {
+    text-align: right;
+}
+
+.invoice-table td {
+    padding: var(--space-4);
+    font-size: var(--font-size-sm);
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.invoice-table td:nth-child(2),
+.invoice-table td:nth-child(3),
+.invoice-table td:nth-child(4) {
+    text-align: right;
+    font-family: var(--font-family-mono);
+}
+
+.invoice-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Summary */
+.invoice-summary {
+    margin-left: auto;
+    max-width: 280px;
+    padding: var(--space-4);
+    background: #f8fafc;
+    border-radius: var(--radius-md);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-2) 0;
+    font-size: var(--font-size-sm);
+    color: #64748b;
+}
+
+.summary-row span:last-child {
+    font-family: var(--font-family-mono);
+    color: #334155;
+}
+
+.summary-row.total {
+    border-top: 2px solid #e2e8f0;
+    margin-top: var(--space-2);
+    padding-top: var(--space-3);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: #1e293b;
+}
+
+.summary-row.total span:last-child {
+    color: #6366f1;
+}
+
+/* Notes */
+.invoice-notes {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid #e2e8f0;
+}
+
+.invoice-notes h4 {
+    font-size: var(--font-size-sm);
+    color: #64748b;
+    margin-bottom: var(--space-2);
+}
+
+.invoice-notes p {
+    font-size: var(--font-size-sm);
+    color: #475569;
+    white-space: pre-line;
+}
+
+/* Footer */
+.invoice-footer {
+    margin-top: var(--space-8);
+    text-align: center;
+    padding-top: var(--space-6);
+    border-top: 1px solid #e2e8f0;
+}
+
+.invoice-footer p {
+    font-size: var(--font-size-sm);
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* Preview Actions */
+.preview-actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+}
+
+@media (max-width: 640px) {
+    .invoice-paper {
+        padding: var(--space-6);
+    }
+
+    .invoice-header {
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .invoice-dates {
+        text-align: left;
+    }
+
+    .invoice-parties {
+        grid-template-columns: 1fr;
+    }
+
+    .invoice-table {
+        font-size: var(--font-size-xs);
+    }
+
+    .invoice-table th,
+    .invoice-table td {
+        padding: var(--space-2);
+    }
+
+    .preview-actions {
+        flex-direction: column;
+    }
+
+    .preview-actions .btn {
+        width: 100%;
+    }
+}
